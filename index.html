@@ -530,7 +530,7 @@ nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;ba
 .fx-grid{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);position:relative;overflow:hidden;}
 .fx-grid::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(226,35,26,.17),transparent 62%);opacity:0;transition:opacity .45s var(--ease);}
 .fx-grid.is-hot::after{opacity:1;}
-.fx-grid>.section-inner{position:relative;z-index:1;}
+.fx-grid>.section-inner,.fx-grid>.ring-track{position:relative;z-index:1;}
 
 /* Proceso guiado por el scroll: la linea roja se llena al bajar y cada
    paso se enciende cuando la linea lo alcanza */
@@ -540,6 +540,57 @@ nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;ba
 .js .process-steps .step.on{background:rgba(226,35,26,.10);border-color:rgba(255,82,82,.45);}
 .js .process-steps.is-visible .step:not(.on) .step-num{background:rgba(255,255,255,.12);color:rgba(255,255,255,.6);}
 .js .process-steps .step.on .step-num{box-shadow:0 0 0 6px rgba(226,35,26,.18),0 0 26px rgba(255,82,82,.55);}
+
+/* PROCESO EN CARRUSEL 3D GUIADO POR EL SCROLL
+   Idea tomada del demo "On-Scroll 3D Carousel" de Codrops (MIT); esta
+   version esta escrita desde cero con CSS 3D y un poco de JS, sin GSAP.
+   La seccion se queda fija mientras se baja y los cuatro pasos giran en
+   un anillo: el que queda de frente se enciende. Solo en pantalla y sin
+   reduced-motion (el script decide si pone .ring-on). */
+.step-img,.step-txt{display:none;}
+@media screen{
+  .process.ring-on{padding:0;overflow:clip;}
+  /* Navegadores sin overflow:clip: hidden rompe el sticky, mejor visible */
+  @supports not (overflow:clip){.process.ring-on{overflow:visible;}}
+  .process.ring-on .ring-track{height:340vh;}
+  .process.ring-on .ring-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding:78px 24px 40px;}
+  .process.ring-on .section-inner{width:100%;text-align:center;}
+  .process.ring-on .section-title{margin-bottom:0;}
+  .process.ring-on .process-steps{
+    --w:340px;--h:min(400px,52vh);--a:52deg;--r:360px;
+    display:block;width:var(--w);height:var(--h);margin:clamp(20px,4vh,40px) auto 0;
+    perspective:1300px;
+  }
+  .process.ring-on .process-steps::before{display:none;}
+  /* Barra de avance bajo el anillo */
+  .process.ring-on .process-steps::after{display:block;content:'';position:absolute;top:auto;bottom:-26px;left:20%;right:20%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-light));box-shadow:0 0 12px rgba(255,82,82,.5);transform:scaleX(var(--p,0));transform-origin:left center;}
+  .process.ring-on .ring{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateY(var(--rot,0deg));will-change:transform;}
+  .js .process.ring-on .process-steps .step{
+    position:absolute;inset:0;margin:0;padding:0;overflow:hidden;text-align:left;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    background:var(--primary-light);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);
+    transform:rotateY(calc(var(--i) * var(--a))) translateZ(var(--r));
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    opacity:1;filter:brightness(.5) saturate(.7);
+    transition:filter .45s var(--ease),border-color .45s var(--ease);
+  }
+  .js .process.ring-on .process-steps .step.on{filter:none;border-color:rgba(255,82,82,.55);box-shadow:0 30px 70px -20px rgba(0,0,0,.6);}
+  .process.ring-on .step-img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .process.ring-on .step::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,58,0) 30%,rgba(11,29,58,.92) 72%);}
+  .process.ring-on .step-num,.process.ring-on .step h3,.process.ring-on .step-txt{position:relative;z-index:1;}
+  .js .process.ring-on .process-steps .step-num{margin:0 24px 12px;opacity:1;transform:none;}
+  .js .process.ring-on .process-steps .step:not(.on) .step-num{background:rgba(255,255,255,.18);color:#fff;}
+  .process.ring-on .step h3{margin:0 24px;font-size:22px;color:#fff;}
+  .process.ring-on .step-txt{display:block;margin:6px 24px 24px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.82);}
+}
+@media screen and (max-width:600px){
+  .process.ring-on .ring-track{height:300vh;}
+  .process.ring-on .ring-stage{padding:72px 16px 32px;}
+  .process.ring-on .process-steps{--w:min(72vw,270px);--h:min(52svh,340px);--a:48deg;--r:min(78vw,290px);perspective:900px;}
+  .process.ring-on .step h3{font-size:18px;margin:0 18px;}
+  .process.ring-on .step-txt{font-size:14px;margin:4px 18px 18px;}
+  .js .process.ring-on .process-steps .step-num{margin:0 18px 10px;}
+}
 
 /* INSTALAR APP
    Pildora discreta abajo a la izquierda (WhatsApp ocupa la derecha).
@@ -1033,27 +1084,42 @@ html[data-tema=claro] .tema-toggle .ic-luna{display:block;}
 </section>
 
 <section class="process fx-grid rv" id="proceso">
+  <!-- ring-track y ring-stage no tienen estilo propio salvo en el modo
+       carrusel 3D (clase .ring-on, la pone el script). Sin JS o con
+       reduced-motion la seccion se ve igual que antes. -->
+  <div class="ring-track">
+  <div class="ring-stage">
   <div class="section-inner">
     <div class="section-tag">Proceso</div>
     <h2 class="section-title">Primero diagnosticamos. Después intervenimos.</h2>
     <div class="process-steps">
       <div class="step">
+        <img class="step-img" src="campo-planta.jpg" alt="" width="800" height="1066" loading="lazy" aria-hidden="true">
         <div class="step-num">01</div>
         <h3>Diagnóstico</h3>
+        <p class="step-txt">Diagnóstico sin costo antes de cotizar.</p>
       </div>
       <div class="step">
+        <img class="step-img" src="serv-consultoria.jpg" alt="" loading="lazy" aria-hidden="true">
         <div class="step-num">02</div>
         <h3>Cotización en 24h</h3>
+        <p class="step-txt">Cotización formal en menos de 24 horas.</p>
       </div>
       <div class="step">
+        <img class="step-img" src="caso-empacadora.jpg" alt="" width="1400" height="1050" loading="lazy" aria-hidden="true">
         <div class="step-num">03</div>
         <h3>Implementación</h3>
+        <p class="step-txt">Orden con técnico, fecha, evidencia y entrega firmada.</p>
       </div>
       <div class="step">
+        <img class="step-img" src="caso-plc.jpg" alt="" width="900" height="594" loading="lazy" aria-hidden="true">
         <div class="step-num">04</div>
         <h3>Monitoreo y mejora</h3>
+        <p class="step-txt">Revisiones programadas que detectan la falla antes.</p>
       </div>
     </div>
+  </div>
+  </div>
   </div>
 </section>
 
@@ -1230,6 +1296,43 @@ html[data-tema=claro] .tema-toggle .ic-luna{display:block;}
   var reduceGlobal=false;
   var fineGlobal=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   var procSteps=document.querySelector('.process-steps');
+  /* Carrusel 3D del Proceso (ver CSS "PROCESO EN CARRUSEL 3D").
+     Este si respeta reduced-motion: un giro grande atado al scroll puede
+     marear, y sin el la seccion queda como siempre. */
+  var procSec=document.getElementById('proceso');
+  var ringOn=false,ringEl=null,ringTrack=null;
+  var wantRing=procSec&&procSteps&&window.matchMedia&&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches&&
+    window.CSS&&CSS.supports&&CSS.supports('transform-style','preserve-3d');
+  if(wantRing){
+    ringTrack=procSec.querySelector('.ring-track');
+    ringEl=document.createElement('div');
+    ringEl.className='ring';
+    Array.prototype.forEach.call(procSteps.querySelectorAll('.step'),function(st,i){
+      st.style.setProperty('--i',i);
+      ringEl.appendChild(st);
+    });
+    procSteps.appendChild(ringEl);
+    procSec.classList.add('ring-on');
+    ringOn=true;
+    var ringSteps=ringEl.children,ringTick=false;
+    var ringUpdate=function(){
+      ringTick=false;
+      var r=ringTrack.getBoundingClientRect(),vh=window.innerHeight;
+      var span=Math.max(1,r.height-vh);
+      var p=Math.max(0,Math.min(1,-r.top/span));
+      var n=ringSteps.length-1;
+      var a=parseFloat(getComputedStyle(procSteps).getPropertyValue('--a'))||52;
+      ringEl.style.setProperty('--rot',(-p*n*a).toFixed(2)+'deg');
+      procSteps.style.setProperty('--p',p.toFixed(3));
+      var front=Math.round(p*n);
+      Array.prototype.forEach.call(ringSteps,function(st,i){st.classList.toggle('on',i===front);});
+    };
+    var ringReq=function(){if(!ringTick){ringTick=true;requestAnimationFrame(ringUpdate);}};
+    window.addEventListener('scroll',ringReq,{passive:true});
+    window.addEventListener('resize',ringReq);
+    ringUpdate();
+  }
   if(procSteps&&reduceGlobal){
     procSteps.style.setProperty('--p','1');
     Array.prototype.forEach.call(procSteps.children,function(st){st.classList.add('on');});
@@ -1243,7 +1346,7 @@ html[data-tema=claro] .tema-toggle .ic-luna{display:block;}
         navEl.classList.toggle('scrolled',window.scrollY>40);
         var max=document.documentElement.scrollHeight-window.innerHeight;
         navEl.style.setProperty('--sp',max>0?(window.scrollY/max).toFixed(4):0);
-        if(procSteps&&!reduceGlobal){
+        if(procSteps&&!reduceGlobal&&!ringOn){
           var r=procSteps.getBoundingClientRect(),vh=window.innerHeight;
           var p=Math.max(0,Math.min(1,(vh*.82-r.top)/(vh*.42)));
           procSteps.style.setProperty('--p',p.toFixed(3));
