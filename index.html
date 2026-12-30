@@ -631,6 +631,19 @@ nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;ba
    solo las tarjetas reciben el toque. */
 .stage-3d{pointer-events:none;}
 .pcard{pointer-events:auto;}
+
+/* Acceso asesores: en computador queda como un candado; al pasar el mouse (o enfocarlo con teclado)
+   el candado se abre y aparece el texto. En celular, dentro del menu, se ve siempre con su texto. */
+.nav-links a.nav-acceso{display:inline-flex;align-items:center;padding:7px 9px;}
+.nav-acceso svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.nav-acceso .lock-arco{transition:transform .25s var(--ease);}
+.nav-acceso-txt{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;margin-left:0;transition:max-width .3s var(--ease),opacity .2s ease,margin-left .3s var(--ease);}
+.nav-links a.nav-acceso:hover .nav-acceso-txt,.nav-links a.nav-acceso:focus-visible .nav-acceso-txt{max-width:140px;opacity:1;margin-left:7px;}
+.nav-links a.nav-acceso:hover .lock-arco,.nav-links a.nav-acceso:focus-visible .lock-arco{transform:translateY(-3px);}
+@media(max-width:768px){
+  .nav-links a.nav-acceso{display:flex;padding:13px 6px;}
+  .nav-acceso-txt{max-width:none;opacity:1;margin-left:8px;}
+}
 /* TEMA CLARO OPCIONAL
    Se activa con el icono de sol y luna del pie de pagina y se recuerda en el navegador.
    El tema oscuro sigue siendo el normal: sin elegir nada, la pagina se ve igual que siempre.
@@ -733,7 +746,7 @@ html[data-tema=claro] .tema-toggle .ic-luna{display:block;}
       <a href="#proceso">Proceso</a>
       <a href="#cobertura">Cobertura</a>
       <a href="#preguntas">Preguntas</a>
-      <a href="https://crm-tecoper.carvaldiegosanl.workers.dev/" class="nav-acceso" rel="noopener">Acceso asesores</a>
+      <a href="https://crm-tecoper.carvaldiegosanl.workers.dev/" class="nav-acceso" rel="noopener" title="Acceso asesores"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="lock-arco" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="nav-acceso-txt">Acceso asesores</span></a>
       <a href="#contacto" class="nav-cta">Cotizar ahora</a>
     </div>
     <button type="button" class="tema-toggle" id="temaToggle" aria-label="Cambiar a tema claro" aria-pressed="false" title="Tema claro">
