@@ -161,6 +161,9 @@ nav.scrolled .logo-badge{transform:scale(.92);}
 .nav-links{display:flex;gap:28px;align-items:center;}
 .nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;}
 .nav-links a:hover{color:#fff;}
+.nav-links a.nav-acceso{font-size:12.5px;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:8px;}
+.nav-links a.nav-acceso:hover{color:#fff;border-color:rgba(255,255,255,.45);}
+@media(min-width:769px) and (max-width:1020px){.nav-links{gap:16px;}}
 .nav-cta{background:var(--accent);color:#fff;padding:9px 20px;border-radius:8px;font-weight:600;font-size:13px;text-decoration:none;transition:background .2s;}
 .nav-cta:hover{background:var(--accent-light);}
 .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:10px;background:transparent;border:0;border-radius:8px;cursor:pointer;transition:background .2s;}
@@ -566,6 +569,7 @@ nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;ba
   .nav-links.open{display:flex;}
   .nav-links a:not(.nav-cta){padding:13px 6px;font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.07);}
   .nav-links .nav-cta{margin-top:12px;text-align:center;padding:13px;font-size:14px;}
+  .nav-links a.nav-acceso{border:0;border-bottom:1px solid rgba(255,255,255,.07);border-radius:0;padding:13px 6px;font-size:14px;color:rgba(255,255,255,.6);}
   .stats-inner{grid-template-columns:repeat(2,1fr);gap:26px 16px;padding:28px 18px;}
   .stats-inner>div+div{border-left:0;}
   .stats{margin-top:-52px;padding:0 16px;}
@@ -627,6 +631,7 @@ nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;ba
       <a href="#proceso">Proceso</a>
       <a href="#cobertura">Cobertura</a>
       <a href="#preguntas">Preguntas</a>
+      <a href="https://crm-tecoper.carvaldiegosanl.workers.dev/" class="nav-acceso" rel="noopener">Acceso asesores</a>
       <a href="#contacto" class="nav-cta">Cotizar ahora</a>
     </div>
   </div>
