@@ -617,6 +617,16 @@ nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;ba
 .js .wa-float{animation:pop .5s var(--ease) .7s backwards;}
 .wa-float svg{width:28px;height:28px;fill:#fff;}
 
+
+/* Tarjetas del hero que cambian de lugar: al tocar la de atras, pasa al frente
+   dando una vuelta completa y la otra se va atras. La de adelante abre su servicio.
+   Ambas usan left (no right) para que el cambio de lugar se anime. */
+.stage-3d{--pw:310px;}
+@media(max-width:480px){.stage-3d{--pw:240px;}}
+.pcard{width:var(--pw);transition:left .9s var(--ease),top .9s var(--ease),transform .9s var(--ease);}
+.pcard--front{right:auto;left:calc(100% - var(--pw) + 8px);transform:translateZ(70px) rotateY(calc(-4deg + var(--vuelta,0deg)));}
+.pcard--back{transform:translateZ(-90px) rotateY(calc(9deg + var(--vuelta,0deg)));cursor:pointer;}
+.pcard--back .pcard-go{display:none;}
 /* TEMA CLARO OPCIONAL
    Se activa con el icono de sol y luna del pie de pagina y se recuerda en el navegador.
    El tema oscuro sigue siendo el normal: sin elegir nada, la pagina se ve igual que siempre.
@@ -747,6 +757,7 @@ html[data-tema=claro] .tema-toggle .ic-luna{display:block;}
               <div class="pcard-kicker">Consultoría</div>
               <div class="pcard-title">Transformación Digital</div>
               <div class="pcard-tags"><span>Procesos</span><span>Plan priorizado</span><span>Pymes</span></div>
+              <div class="pcard-go">Ver servicio <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
             </div>
           </div>
         </a>
@@ -1288,6 +1299,21 @@ html[data-tema=claro] .tema-toggle .ic-luna{display:block;}
       kick();
     });
     hero.addEventListener('pointerleave',function(){tx=BASE_X;ty=BASE_Y;kick();});
+  }
+
+
+  /* Tarjetas del hero: tocar la de atras la trae al frente con una vuelta completa;
+     tocar la de adelante abre su servicio como siempre. */
+  if(stage){
+    stage.addEventListener('click',function(e){
+      var c=e.target.closest&&e.target.closest('.pcard--back');if(!c)return;
+      e.preventDefault();
+      var f=stage.querySelector('.pcard--front');
+      var v=(parseFloat(c.style.getPropertyValue('--vuelta'))||0)+360;
+      c.style.setProperty('--vuelta',v+'deg');
+      c.classList.remove('pcard--back');c.classList.add('pcard--front');
+      if(f){f.classList.remove('pcard--front');f.classList.add('pcard--back');}
+    });
   }
 
   /* Tarjetas de problema: giran solas en secuencia mientras estan en
