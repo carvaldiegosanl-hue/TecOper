@@ -627,6 +627,10 @@ nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;ba
 .pcard--front{right:auto;left:calc(100% - var(--pw) + 8px);transform:translateZ(70px) rotateY(calc(-4deg + var(--vuelta,0deg)));}
 .pcard--back{transform:translateZ(-90px) rotateY(calc(9deg + var(--vuelta,0deg)));cursor:pointer;}
 .pcard--back .pcard-go{display:none;}
+/* La escena 3D queda delante de la tarjeta de atras (que vive en Z negativo) y se quedaba con los clics:
+   solo las tarjetas reciben el toque. */
+.stage-3d{pointer-events:none;}
+.pcard{pointer-events:auto;}
 /* TEMA CLARO OPCIONAL
    Se activa con el icono de sol y luna del pie de pagina y se recuerda en el navegador.
    El tema oscuro sigue siendo el normal: sin elegir nada, la pagina se ve igual que siempre.
